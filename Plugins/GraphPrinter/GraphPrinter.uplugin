@@ -1,7 +1,7 @@
 {
 	"FileVersion": 3,
 	"Version": 3,
-	"VersionName": "3.2",
+	"VersionName": "3.3",
 	"FriendlyName": "GraphPrinter",
 	"Description": "It is a plugin that adds a shortcut to output the graph editor to the image file and a shortcut to restore the node from the image file.",
 	"Category": "Editor",
@@ -20,6 +20,11 @@
 			"Name": "GraphPrinterGlobals",
 			"Type": "EditorNoCommandlet",
 			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Win64",
+				"Mac",
+				"Linux"
+			],
 			"WhitelistPlatforms": [
 				"Win64",
 				"Win32",
@@ -31,6 +36,11 @@
 			"Name": "WidgetPrinter",
 			"Type": "EditorNoCommandlet",
 			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Win64",
+				"Mac",
+				"Linux"
+			],
 			"WhitelistPlatforms": [
 				"Win64",
 				"Win32",
@@ -42,6 +52,11 @@
 			"Name": "GenericGraphPrinter",
 			"Type": "EditorNoCommandlet",
 			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Win64",
+				"Mac",
+				"Linux"
+			],
 			"WhitelistPlatforms": [
 				"Win64",
 				"Win32",
@@ -53,6 +68,11 @@
 			"Name": "ReferenceViewerPrinter",
 			"Type": "EditorNoCommandlet",
 			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Win64",
+				"Mac",
+				"Linux"
+			],
 			"WhitelistPlatforms": [
 				"Win64",
 				"Win32",
@@ -64,6 +84,11 @@
 			"Name": "ViewportPrinter",
 			"Type": "EditorNoCommandlet",
 			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Win64",
+				"Mac",
+				"Linux"
+			],
 			"WhitelistPlatforms": [
 				"Win64",
 				"Win32",
@@ -75,6 +100,11 @@
 			"Name": "MaterialGraphPrinter",
 			"Type": "EditorNoCommandlet",
 			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Win64",
+				"Mac",
+				"Linux"
+			],
 			"WhitelistPlatforms": [
 				"Win64",
 				"Win32",
@@ -86,6 +116,11 @@
 			"Name": "DetailsPanelPrinter",
 			"Type": "EditorNoCommandlet",
 			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Win64",
+				"Mac",
+				"Linux"
+			],
 			"WhitelistPlatforms": [
 				"Win64",
 				"Win32",
@@ -97,6 +132,11 @@
 			"Name": "GraphPrinterEditorExtension",
 			"Type": "EditorNoCommandlet",
 			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Win64",
+				"Mac",
+				"Linux"
+			],
 			"WhitelistPlatforms": [
 				"Win64",
 				"Win32",
@@ -108,6 +148,11 @@
 			"Name": "GraphPrinterRemoteControl",
 			"Type": "EditorNoCommandlet",
 			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Win64",
+				"Mac",
+				"Linux"
+			],
 			"WhitelistPlatforms": [
 				"Win64",
 				"Win32",
@@ -119,6 +164,11 @@
 			"Name": "GraphPrinterStreamDeck",
 			"Type": "EditorNoCommandlet",
 			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Win64",
+				"Mac",
+				"Linux"
+			],
 			"WhitelistPlatforms": [
 				"Win64",
 				"Win32",
@@ -130,6 +180,11 @@
 			"Name": "TextChunkHelper",
 			"Type": "EditorNoCommandlet",
 			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Win64",
+				"Mac",
+				"Linux"
+			],
 			"WhitelistPlatforms": [
 				"Win64",
 				"Win32",
@@ -141,6 +196,11 @@
 			"Name": "ClipboardImageExtension",
 			"Type": "EditorNoCommandlet",
 			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Win64",
+				"Mac",
+				"Linux"
+			],
 			"WhitelistPlatforms": [
 				"Win64",
 				"Win32",
