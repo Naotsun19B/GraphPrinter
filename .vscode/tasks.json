@@ -23,7 +23,8 @@
 				"5.5",
 				"5.6",
 				"5.7",
-				"5.8"
+				"5.8",
+				"5.9"
 			],
 			"default": "4.27"
 		},
@@ -43,11 +44,14 @@
 	"tasks": [
 		{
 			"label": "UE: Build Editor",
-			"detail": "Build the editor target via unreal-toolbox build.py (engine comes from .claude/ue-project-cache.json).",
+			"detail": "Build the editor target via the unreal-toolbox pack's build.py (engine comes from .agents/unreal-toolbox/ue-project-cache.json).",
 			"type": "process",
 			"command": "python",
 			"args": [
-				"${userHome}/.claude/local-marketplace/plugins/unreal-toolbox/scripts/build.py"
+				"${userHome}/.adf/bin/adf_launch.py",
+				"unreal-toolbox",
+				"scripts/build.py",
+				"--notify"
 			],
 			"problemMatcher": [
 				"$msCompile"
@@ -68,7 +72,10 @@
 			"type": "process",
 			"command": "python",
 			"args": [
-				"${userHome}/.claude/local-marketplace/plugins/unreal-toolbox/scripts/build.py",
+				"${userHome}/.adf/bin/adf_launch.py",
+				"unreal-toolbox",
+				"scripts/build.py",
+				"--notify",
 				"--engine-version",
 				"${input:engineVersion}"
 			],
@@ -86,7 +93,7 @@
 			"label": "UE: Launch Editor",
 			"detail": "Start the Unreal Editor on this project without building. Runs detached, so the task finishes immediately.",
 			"type": "shell",
-			"command": "$cache = Get-Content -Raw -Encoding UTF8 '.claude/ue-project-cache.json' | ConvertFrom-Json; $binaries = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $cache.ubt_path)); $editor = Join-Path $binaries 'Win64/UnrealEditor.exe'; if (-not (Test-Path $editor)) { Write-Error \"Editor not found: $editor\"; exit 1 }; Write-Host \"Launching $editor\"; Start-Process -FilePath $editor -ArgumentList \"`\"$($cache.uproject_path)`\"\"",
+			"command": "$cachePath = '.agents/unreal-toolbox/ue-project-cache.json'; if (-not (Test-Path $cachePath)) { $cachePath = '.claude/ue-project-cache.json' }; $cache = Get-Content -Raw -Encoding UTF8 $cachePath | ConvertFrom-Json; $binaries = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $cache.ubt_path)); $editor = Join-Path $binaries 'Win64/UnrealEditor.exe'; if (-not (Test-Path $editor)) { Write-Error ('Editor not found: ' + $editor); exit 1 }; Write-Host ('Launching ' + $editor); $q = [char]34; Start-Process -FilePath $editor -ArgumentList ($q + $cache.uproject_path + $q)",
 			"problemMatcher": [],
 			"presentation": {
 				"reveal": "always",
@@ -111,7 +118,9 @@
 			"type": "process",
 			"command": "python",
 			"args": [
-				"${userHome}/.claude/local-marketplace/plugins/unreal-toolbox/scripts/automation_test.py",
+				"${userHome}/.adf/bin/adf_launch.py",
+				"unreal-toolbox",
+				"scripts/automation_test.py",
 				"--test",
 				"${input:testPattern}"
 			],
@@ -128,9 +137,9 @@
 		},
 		{
 			"label": "UE: Regenerate Project Files (VS Code)",
-			"detail": "Regenerate .vscode/c_cpp_properties.json and compileCommands. Run this after adding, renaming or deleting source files, or after changing Build.cs / Target.cs / uplugin / uproject.",
+			"detail": "Regenerate .vscode/c_cpp_properties.json and compileCommands, then re-run setup_vscode.py. Run this after adding, renaming or deleting source files, or after changing Build.cs / Target.cs / uplugin / uproject.",
 			"type": "shell",
-			"command": "$cache = Get-Content -Raw -Encoding UTF8 '.claude/ue-project-cache.json' | ConvertFrom-Json; & $cache.ubt_path -projectfiles \"-project=$($cache.uproject_path)\" -game -rocket -progress -VSCode",
+			"command": "$cachePath = '.agents/unreal-toolbox/ue-project-cache.json'; if (-not (Test-Path $cachePath)) { $cachePath = '.claude/ue-project-cache.json' }; $cache = Get-Content -Raw -Encoding UTF8 $cachePath | ConvertFrom-Json; & $cache.ubt_path -projectfiles ('-project=' + $cache.uproject_path) -game -rocket -progress -VSCode; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & 'python' ($env:USERPROFILE + '/.adf/bin/adf_launch.py') vscode-toolbox scripts/setup_vscode.py",
 			"problemMatcher": [],
 			"presentation": {
 				"reveal": "always",
@@ -142,7 +151,7 @@
 			"label": "UE: Show Log (tail)",
 			"detail": "Print the tail of the newest Saved/Logs/*.log. Works even though Saved is hidden from the Explorer.",
 			"type": "shell",
-			"command": "$log = Get-ChildItem 'Saved/Logs/*.log' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1; if (-not $log) { Write-Error 'No log file found under Saved/Logs.'; exit 1 }; Write-Host \"==> $($log.FullName)\"; Get-Content -Encoding UTF8 $log.FullName -Tail ${input:tailLines}",
+			"command": "$log = Get-ChildItem 'Saved/Logs/*.log' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1; if (-not $log) { Write-Error 'No log file found under Saved/Logs.'; exit 1 }; Write-Host ('==> ' + $log.FullName); Get-Content -Encoding UTF8 $log.FullName -Tail ${input:tailLines}",
 			"problemMatcher": [],
 			"presentation": {
 				"reveal": "always",
