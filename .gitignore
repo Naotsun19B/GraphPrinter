@@ -46,6 +46,7 @@ Plugins/Developer/RiderLink/*
 *.xcodeproj
 *.xcworkspace
 *.sln
+*.slnx
 *.suo
 *.opensdf
 *.sdf
